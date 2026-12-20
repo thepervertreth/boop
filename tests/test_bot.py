@@ -1,6 +1,4 @@
-"""Тесты бота записи на консультации (pytest).
-Запуск из папки bot:  python -m pytest tests -v
-"""
+
 import asyncio
 import sys
 from datetime import datetime, timedelta
@@ -19,14 +17,12 @@ STUDENT = 111
 STUDENT2 = 222
 
 
-# ---------- вспомогательные функции ----------
 
 def run(coro):
     return asyncio.run(coro)
 
 
 def future(days):
-    """Дата и время в будущем в формате бота: 26.11.2026 14:30"""
     d = datetime.now() + timedelta(days=days)
     return d.strftime("%d.%m.%Y"), "14:30"
 
@@ -52,18 +48,16 @@ def make_callback(data, user_id=STUDENT, name="Иван Студент"):
 
 
 def last_answer(mock):
-    """Текст последнего ответа бота (первый аргумент вызова)."""
     return mock.call_args.args[0]
 
 
 @pytest.fixture(autouse=True)
 def clean_state(tmp_path, monkeypatch):
-    """Каждый тест работает с пустой временной базой."""
     monkeypatch.setattr(db, "DB_DIR", tmp_path / "database")
     main.waiting_for_slot.clear()
 
 
-# ---------- белый ящик: модуль db.py ----------
+#db
 
 def test_T01_add_slot_creates_free_slot():
     date, time = future(10)
@@ -135,8 +129,6 @@ def test_T11_past_slots_are_hidden():
     db.add_slot("01.01.2020", "10:00")
     assert db.get_free_slots() == []
 
-
-# ---------- чёрный ящик: сценарии работы с ботом ----------
 
 def test_T12_start_for_teacher():
     m = make_message("/start", TEACHER)

@@ -15,7 +15,6 @@ import db
 
 TOKEN = os.getenv("BOT_TOKEN")
 #токен бота и айди свой на гитхабе не буду оставлять а так вставить сюда айди для учителя и командой $env:BOT_TOKEN="токен"
-python main.py
 TEACHER_ID = 123456789
 
 dp = Dispatcher()

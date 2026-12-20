@@ -8,7 +8,6 @@ DATE_FORMAT = "%d.%m.%Y %H:%M"
 
 
 def load(name):
-    """Прочитать database/<name>.json. Если файла нет, вернуть пустой список."""
     path = DB_DIR / f"{name}.json"
     if not path.exists():
         return []
@@ -19,7 +18,6 @@ def load(name):
 
 
 def save(name, data):
-    """Записать список в database/<name>.json."""
     DB_DIR.mkdir(exist_ok=True)
     path = DB_DIR / f"{name}.json"
     path.write_text(
@@ -29,18 +27,15 @@ def save(name, data):
 
 
 def next_id(items):
-    """Следующий свободный номер: максимальный id + 1."""
     return max((item["id"] for item in items), default=0) + 1
 
 
 
 def slot_datetime(date, time):
-    """Превратить текст '26.11.2026' и '14:30' в настоящую дату и время."""
     return datetime.strptime(f"{date} {time}", DATE_FORMAT)
 
 
 def add_slot(date, time):
-    """Добавить время. Вернуть False, если такое время уже есть."""
     slots = load("slots")
     new_time = slot_datetime(date, time)
     for slot in slots:
@@ -58,7 +53,6 @@ def add_slot(date, time):
 
 
 def get_free_slots():
-    """Свободное время, которое ещё не прошло, по порядку от раннего к позднему."""
     now = datetime.now()
     free = [
         s for s in load("slots")
@@ -68,8 +62,6 @@ def get_free_slots():
 
 
 def set_booked(slot_id, booked):
-    """booked=True занимает слот, booked=False освобождает.
-    Возвращает слот, если состояние изменилось, иначе None."""
     slots = load("slots")
     for slot in slots:
         if slot["id"] == slot_id and slot["booked"] != booked:
